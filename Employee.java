@@ -22,23 +22,29 @@ public class Employee {
         if (id <= 0 || name == null || dep == null || sal < 0)
             throw new IllegalArgumentException("bad");
 
+        this.dep = dep ;
+        this.sal = sal  ;
         this.id = id;
         this.name = name;
-        this.dep = dep;
-        this.sal = sal;
+
     }
 
-    public int getId() { return id; }
-    public String getName() { return name; }
-    public String getDepartment() { return dep; }
-    public double getSalary() { return sal; }
+    public int getId(
 
+    ) { return id; }
+    public String getName()
+    { return name; }
+    public String getDepartment()
+    { return dep; }
+    public double getSalary()
+    { return sal; }
     public void setName(String digit) {
         if (digit == null) throw new IllegalArgumentException("bad");
         name = digit;
     }
+    public void setDepartment(String d)
+    {
 
-    public void setDepartment(String d) {
         if (d == null) throw new IllegalArgumentException("bad");
         dep = d;
     }
@@ -51,7 +57,6 @@ public class Employee {
     public double getBonus() {
         return sal * 0.05;
     }
-
     public String toString() {
         return id + " " + name + " " + dep + " " + sal;
     }

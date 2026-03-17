@@ -29,41 +29,47 @@ public class EmployeeManager {
         return map.get(id);
     }
 
-    public List<Employee> getEmployeesByDepartment(String d) {
+    public List<Employee>
+    getEmployeesByDepartment(String d) {
         List<Employee> output = new ArrayList<>();
 
-        for (Employee e : list) {
-            if (e.getDepartment().equalsIgnoreCase(d)) {
+        for (Employee e :
+                list) {
+            if
+            (e.getDepartment().equalsIgnoreCase(d)) {
                 output.add(e);
             }
+
         }
         return output;
     }
 
-    public List<Employee> getAllEmployees() {
+    public List<Employee>
+    getAllEmployees() {
         return list;
     }
 
-    public void removeEmployee(int id) {
+    public void removeEmployee(int id)
+    {
         if (!map.containsKey(id))
             throw new IllegalArgumentException("not found");
-
         Employee e = map.get(id);
-        list.remove(e);
-        map.remove(id);
+        list.remove(
+                e);
+        map.remove(
+                id);
     }
 
     public Manager promoteToManager(int id, int t) {
         Employee e = map.get(id);
-
         if (e == null) throw new IllegalArgumentException("not found");
         if (e instanceof Manager) throw new IllegalArgumentException("already");
-
         Manager highest = new Manager(e.getId(), e.getName(), e.getDepartment(), e.getSalary(), t);
 
         removeEmployee(id);
         addEmployee(highest);
-
         return highest;
     }
+
+
 }
